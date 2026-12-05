@@ -34,3 +34,6 @@ data/**/*.tmp
 # Operating-system noise
 .DS_Store
 Thumbs.db
+
+# Local AI coding agent instructions
+AGENTS.md
