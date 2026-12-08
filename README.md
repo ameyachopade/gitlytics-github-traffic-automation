@@ -73,7 +73,7 @@ flowchart LR
 1. **Trigger Engine (`.github/workflows/fetch_traffic.yml`)**:  
    Runs on a schedule (`cron: '0 17 1,8,15,22 * *'`) at **17:00 UTC on the 1st, 8th, 15th, and 22nd of each month**, plus supports manual execution anytime (`workflow_dispatch`).
 
-2. **Core Sync Logic (`gitlytics==0.7.2`)**:  
+2. **Core Sync Logic (`gitlytics==0.12.0`)**:  
    Authenticates securely using your GitHub Personal Access Token (PAT) and queries:
    - Daily views & unique visitors
    - Git clones & unique cloners
