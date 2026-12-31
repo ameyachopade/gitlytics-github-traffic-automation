@@ -52,7 +52,7 @@ Gitlytics runs on the **1st, 8th, 15th, and 22nd of each month** (`cron: '0 17 1
 
 - **0 Missed Data** - 7-day overlap absorbs failed or delayed runs without losing metrics.
 - **80%+ CI Minutes Saved** - 4 runs/month instead of 30.
-- **Automatic Deduplication** - `gitlytics==0.13.1` merges date ranges cleanly into `data/traffic_YYYY-MM.csv`.
+- **Automatic Deduplication** - The Action installs the pinned `gitlytics==0.16.0` from `.gitlytics-version` and merges date ranges cleanly into `data/traffic_YYYY-MM.csv`. It uses the PyPI wheel when that version is published, otherwise the matching public source commit.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': { 'darkMode': true, 'background': 'transparent', 'primaryColor': '#221f1c', 'primaryTextColor': '#f5f1ec', 'primaryBorderColor': '#4a4139', 'lineColor': '#a89f96', 'secondaryColor': '#191614', 'tertiaryColor': '#191614', 'clusterBkg': '#191614', 'clusterBorder': '#3b342d', 'titleColor': '#f5f1ec', 'edgeLabelBackground': '#191614', 'fontSize': '14px' }}}%%
@@ -162,7 +162,7 @@ print(df.groupby("repository")[["views", "unique_visitors"]].sum())
 | :--- | :--- | :--- |
 | **[gitlytics](https://github.com/ameyachopade/gitlytics)** | Core Python library, CLI, `gitlytics-gate` Action & local dashboard | [PyPI](https://pypi.org/project/gitlytics/) |
 | **[gitlytics-npm](https://github.com/ameyachopade/gitlytics-npm)** | Zero-dependency Node.js CLI, JS/TS SDK & dual-mode MCP | [npm (`@gitlytics/cli`)](https://www.npmjs.com/package/@gitlytics/cli) |
-| **[gitlytics-plugin](https://github.com/ameyachopade/gitlytics-plugin)** | Official Antigravity plugin, MCP configs & 4 Agent Skills | [skills.sh](https://skills.sh/ameyachopade/gitlytics-plugin) |
+| **[gitlytics-plugin](https://github.com/ameyachopade/gitlytics-plugin)** | Official Antigravity plugin, MCP configs & 7 Agent Skills | [skills.sh](https://skills.sh/ameyachopade/gitlytics-plugin) |
 | **[gitlytics-github-traffic-automation](https://github.com/ameyachopade/gitlytics-github-traffic-automation)** *(this repo)* | Composite GitHub Action for automated CSV traffic backups | [GitHub Action](https://github.com/ameyachopade/gitlytics-github-traffic-automation) |
 | **Web & Cloud Apps** | Dashboard, Portfolio, Widgets, Docs, Blog, Changelog & API | [dashboard](https://dashboard.gitlytics.dev) · [portfolio](https://portfolio.gitlytics.dev) · [widgets](https://widgets.gitlytics.dev) · [docs](https://docs.gitlytics.dev) · [blog](https://blog.gitlytics.dev) · [changelog](https://gitlytics.dev/changelog) · [api](https://api.gitlytics.dev) |
 

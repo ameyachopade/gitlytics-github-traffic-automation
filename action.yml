@@ -235,6 +235,7 @@ runs:
         # never leave the action installing a different version than the one
         # the tests and README advertise.
         VERSION_FILE="$ACTION_PATH/.gitlytics-version"
+        SOURCE_REF_FILE="$ACTION_PATH/.gitlytics-source-ref"
         if [ ! -f "$VERSION_FILE" ]; then
           echo "::error::Missing $VERSION_FILE - the action cannot resolve the gitlytics version."
           exit 1
@@ -245,12 +246,27 @@ runs:
           exit 1
         fi
 
-        # `gitlytics` is published on PyPI (pinned at 0.13.1 in
-        # .gitlytics-version until 0.14.0 ships). It is installed with
-        # --no-deps so every third-party runtime dependency stays hash-pinned
-        # in requirements.txt via --require-hashes.
-        python -m pip install --no-cache-dir --disable-pip-version-check \
-          --no-deps "gitlytics==$VERSION"
+        # `gitlytics` is published on PyPI. Prefer the wheel that matches
+        # .gitlytics-version, installed with --no-deps so every third-party
+        # runtime dependency stays hash-pinned in requirements.txt.
+        if ! python -m pip install --no-cache-dir --disable-pip-version-check \
+          --no-deps "gitlytics==$VERSION"; then
+          # A version bump can land in the public CLI before that wheel is
+          # uploaded. Fall back to the matching public source commit rather
+          # than silently installing an older published release.
+          if [ ! -f "$SOURCE_REF_FILE" ]; then
+            echo "::error::gitlytics==$VERSION is unavailable from PyPI and $SOURCE_REF_FILE is missing."
+            exit 1
+          fi
+          SOURCE_REF="$(tr -d '[:space:]' < "$SOURCE_REF_FILE")"
+          if [[ ! "$SOURCE_REF" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Invalid gitlytics source ref '$SOURCE_REF' in .gitlytics-source-ref (expected a 40-character commit SHA)."
+            exit 1
+          fi
+          echo "::warning::PyPI does not currently provide gitlytics==$VERSION; installing the matching public source commit."
+          python -m pip install --no-cache-dir --disable-pip-version-check \
+            --no-deps "git+https://github.com/ameyachopade/gitlytics.git@${SOURCE_REF}"
+        fi
         python -m pip install --no-cache-dir --disable-pip-version-check \
           --require-hashes -r "$ACTION_PATH/requirements.txt"
 

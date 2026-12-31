@@ -590,7 +590,28 @@ test("PyPI installation comments reflect the published package without dropping 
 
   assert.match(actionYml, /--no-deps "gitlytics==\$VERSION"/);
   assert.match(actionYml, /--require-hashes -r "\$ACTION_PATH\/requirements\.txt"/);
-  assert.equal(read(".gitlytics-version").trim(), "0.13.1");
+  assert.equal(read(".gitlytics-version").trim(), "0.16.0");
+});
+
+test("Action pin is 0.16.0 and unpublished wheels install the matching public source commit", () => {
+  assert.equal(read(".gitlytics-version").trim(), "0.16.0");
+  assert.equal(existsSync(join(ROOT, ".gitlytics-source-ref")), true);
+  const sourceRef = read(".gitlytics-source-ref").trim();
+  assert.match(sourceRef, /^[0-9a-f]{40}$/, "source fallback is a full commit SHA");
+
+  // PyPI remains the first install path. When that exact wheel is missing,
+  // the Action must fetch the public gitlytics commit that matches the pin.
+  assert.match(actionYml, /SOURCE_REF_FILE="\$ACTION_PATH\/\.gitlytics-source-ref"/);
+  assert.match(
+    actionYml,
+    /git\+https:\/\/github\.com\/ameyachopade\/gitlytics\.git@\$\{SOURCE_REF\}/,
+  );
+  assert.match(README, /gitlytics==0\.16\.0/);
+  assert.doesNotMatch(README, /0\.13\.1/);
+
+  const llms = read("llms.txt");
+  assert.match(llms, /gitlytics==0\.16\.0/);
+  assert.doesNotMatch(llms, /0\.13\.1/);
 });
 
 test("CONTRIBUTING documents the Node contract test suite and complete ecosystem links", () => {

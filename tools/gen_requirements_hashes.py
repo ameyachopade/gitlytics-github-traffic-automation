@@ -7,10 +7,11 @@ the lockfile reproducible:
     python tools/gen_requirements_hashes.py
 
 It rewrites ``requirements.txt`` in the repository root. ``gitlytics`` itself
-is published on PyPI (currently pinned at 0.13.1 in ``.gitlytics-version``
-until 0.14.0 ships) and is installed separately with ``--no-deps`` so every
-third-party runtime dependency stays hash-pinned without breaking
-``--require-hashes``.
+is published on PyPI (currently pinned at 0.16.0 in ``.gitlytics-version``)
+and is installed separately with ``--no-deps`` so every third-party runtime
+dependency stays hash-pinned without breaking ``--require-hashes``. If that
+exact wheel is unpublished, the Action installs the matching public source
+commit recorded in ``.gitlytics-source-ref``.
 """
 from __future__ import annotations
 
@@ -43,11 +44,12 @@ HEADER = """# Hash-pinned runtime dependencies for the Gitlytics traffic sync ac
 #   python -m pip install --no-cache-dir --disable-pip-version-check \\
 #     --require-hashes -r requirements.txt
 #
-# `gitlytics` itself is published on PyPI (currently pinned at 0.13.1 in
-# .gitlytics-version until 0.14.0 ships) and is installed separately with
-# --no-deps so every third-party dependency stays hash-pinned here without
-# breaking --require-hashes. Regenerate this file with
-# tools/gen_requirements_hashes.py.
+# `gitlytics` itself is published on PyPI (currently pinned at 0.16.0 in
+# .gitlytics-version) and is installed separately with --no-deps so every
+# third-party dependency stays hash-pinned here without breaking
+# --require-hashes. If that exact wheel is unpublished, the Action installs
+# the matching public source commit from .gitlytics-source-ref. Regenerate
+# this file with tools/gen_requirements_hashes.py.
 """
 
 
