@@ -1,0 +1,23 @@
+# Gitlytics Traffic Sync Automation
+
+> Composite GitHub Action that archives GitHub repository traffic into monthly CSV vaults on the 1st, 8th, 15th, and 22nd of each month.
+
+Last updated: 2026-12-31.
+
+## What this Action does
+
+- Captures views, clones, referrers, paths, stars, forks, and releases before GitHub's 14-day traffic window expires.
+- Deduplicates rows into `data/traffic_YYYY-MM.csv`.
+- Default Action pin is `gitlytics==0.16.0`. The Action installs that version from PyPI when the wheel is available, otherwise from the matching public source commit.
+- Least-privilege tokens: fine-grained `Administration: Read` plus `Metadata: Read`.
+- `include_private` defaults to `false` when `repository` is `all`.
+
+## Related public surfaces
+
+- Action repository: https://github.com/ameyachopade/gitlytics-github-traffic-automation
+- Python CLI: https://github.com/ameyachopade/gitlytics (current CLI v0.16.0)
+- 7 Agent Skills: https://github.com/ameyachopade/gitlytics-plugin
+- Docs: https://docs.gitlytics.dev/docs/automation
+- Homepage: https://gitlytics.dev
+- Dashboard: https://dashboard.gitlytics.dev
+- Full docs context: https://docs.gitlytics.dev/llms-full.txt
