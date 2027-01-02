@@ -162,7 +162,7 @@ print(df.groupby("repository")[["views", "unique_visitors"]].sum())
 | :--- | :--- | :--- |
 | **[gitlytics](https://github.com/ameyachopade/gitlytics)** | Core Python library, CLI, `gitlytics-gate` Action & local dashboard | [PyPI](https://pypi.org/project/gitlytics/) |
 | **[gitlytics-npm](https://github.com/ameyachopade/gitlytics-npm)** | Zero-dependency Node.js CLI, JS/TS SDK & dual-mode MCP | [npm (`@gitlytics/cli`)](https://www.npmjs.com/package/@gitlytics/cli) |
-| **[gitlytics-plugin](https://github.com/ameyachopade/gitlytics-plugin)** | Official Antigravity plugin, MCP configs & 7 Agent Skills | [skills.sh](https://skills.sh/ameyachopade/gitlytics-plugin) |
+| **[gitlytics-plugin](https://github.com/ameyachopade/gitlytics-plugin)** | Official multi-host plugin, MCP configs, 7 Agent Skills & 3 delegate agents | [skills.sh](https://skills.sh/ameyachopade/gitlytics-plugin) |
 | **[gitlytics-github-traffic-automation](https://github.com/ameyachopade/gitlytics-github-traffic-automation)** *(this repo)* | Composite GitHub Action for automated CSV traffic backups | [GitHub Action](https://github.com/ameyachopade/gitlytics-github-traffic-automation) |
 | **Web & Cloud Apps** | Dashboard, Portfolio, Widgets, Docs, Blog, Changelog & API | [dashboard](https://dashboard.gitlytics.dev) · [portfolio](https://portfolio.gitlytics.dev) · [widgets](https://widgets.gitlytics.dev) · [docs](https://docs.gitlytics.dev) · [blog](https://blog.gitlytics.dev) · [changelog](https://gitlytics.dev/changelog) · [api](https://api.gitlytics.dev) |
 
